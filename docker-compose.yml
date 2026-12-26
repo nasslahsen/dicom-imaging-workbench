@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: dicom-workbench:latest
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - uploads:/srv/data/uploads  # uploaded studies survive restarts
+    restart: unless-stopped
+
+volumes:
+  uploads:

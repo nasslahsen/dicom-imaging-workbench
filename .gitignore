@@ -1,0 +1,51 @@
+# User data: uploads and any local database never enter version control
+data/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/dist-browser/
+*.tsbuildinfo
+.eslintcache
+.vite/
+
+# Local configuration and secrets
+.env
+.env.*
+
+# Scratch files and notes
+scratch/
+tmp/
+*.tmp
+*.bak
+*.orig
+notes.md
+TODO.md
+
+# Editors and OS
+.vscode/
+.idea/
+.fleet/
+*.sublime-*
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.log

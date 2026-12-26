@@ -1,0 +1,55 @@
+/*
+ * Design tokens. Colours are stored as RGB channels so that Tailwind can apply
+ * opacity (`text-ink/60`). Category accents live in src/lib/categories.ts.
+ *
+ * Two themes share the same names: the light page (home) and `.theme-editor`, the
+ * neutral dark interface of the workspace, where images are judged against grey.
+ */
+:root {
+  /* Identity */
+  --ink: 18 18 22; /* text and outlines */
+  --brand: 20 98 235; /* primary actions, active states */
+  --brand-strong: 12 77 194;
+  --brand-soft: 226 237 255;
+
+  /* Surfaces */
+  --canvas: 255 255 255;
+  --paper: 245 245 247; /* charts and wells */
+  --surface: 255 255 255;
+  --viewer: 14 14 16; /* behind images */
+  --strip: 236 236 240; /* tab strips */
+  --edge: 214 214 220; /* lines between panels */
+
+  /* Shape */
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-input: 6px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 0.14);
+  --shadow-lg: 0 40px 80px -20px rgb(20 0 60 / 0.55), 0 12px 30px -10px rgb(20 0 60 / 0.35);
+
+  /* Type */
+  --font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Menlo, monospace;
+}
+
+.theme-editor {
+  color-scheme: dark;
+  --ink: 236 236 236;
+  --brand: 38 128 235;
+  --brand-strong: 55 142 240;
+  --brand-soft: 45 68 98;
+  --canvas: 30 30 30;
+  --paper: 34 34 34;
+  --surface: 50 50 50;
+  --viewer: 26 26 26;
+  --strip: 38 38 38;
+  --edge: 24 24 24;
+  --radius-card: 4px;
+  --radius-control: 3px;
+  --radius-input: 3px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 6px 18px -4px rgb(0 0 0 / 0.5);
+}
