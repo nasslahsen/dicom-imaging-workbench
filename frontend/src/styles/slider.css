@@ -1,0 +1,65 @@
+/* Range input: a track filled up to the thumb in the accent colour (--range-color). */
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range-input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--range-color, rgb(var(--brand))) var(--range-fill, 0%),
+    rgb(var(--ink) / 0.18) var(--range-fill, 0%)
+  );
+}
+
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--range-color, rgb(var(--brand)));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  transition: transform 0.12s;
+}
+
+.range-input:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.range-input::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(var(--ink) / 0.18);
+}
+
+.range-input::-moz-range-progress {
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--range-color, rgb(var(--brand)));
+}
+
+.range-input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--range-color, rgb(var(--brand)));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+
+.range-input:focus-visible {
+  outline: none;
+}
+
+.range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(var(--ink) / 0.15);
+}

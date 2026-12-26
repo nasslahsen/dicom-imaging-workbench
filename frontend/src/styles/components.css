@@ -1,0 +1,90 @@
+@layer components {
+  /* Containers */
+  .well {
+    @apply rounded-control bg-paper;
+  }
+  .viewer {
+    @apply relative overflow-hidden bg-viewer;
+  }
+  .viewer-label {
+    @apply pointer-events-none font-mono text-[11px] leading-relaxed text-white [text-shadow:0_0_3px_#000,0_1px_4px_#000];
+  }
+  .viewer-tag {
+    @apply pointer-events-none rounded-md bg-black/55 px-2 py-0.5 font-mono text-[11px] text-white/85 backdrop-blur-sm;
+  }
+
+  /* Outline of a selection */
+  .marching-ants {
+    stroke-dasharray: 4 4;
+    animation: march 0.6s linear infinite;
+  }
+  @keyframes march {
+    to {
+      stroke-dashoffset: -8;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marching-ants {
+      animation: none;
+    }
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-strong;
+  }
+  .btn-secondary {
+    @apply btn border border-ink/20 text-ink/85 hover:border-ink/45 hover:text-ink;
+  }
+  .btn-ghost {
+    @apply btn px-2 py-1 text-xs font-medium text-ink/55 hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-lg {
+    @apply rounded-full px-7 py-3 text-[17px];
+  }
+  .icon-button {
+    @apply inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-control text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink disabled:opacity-30;
+  }
+  .icon-button-active {
+    @apply bg-brand text-white hover:bg-brand hover:text-white;
+  }
+
+  .btn-field {
+    @apply inline-flex h-6 items-center justify-center whitespace-nowrap rounded-control border border-ink/20 px-2.5 text-xs font-medium text-ink/85 transition-colors hover:border-ink/45 hover:text-ink;
+  }
+
+  /* Menus */
+  .menu {
+    @apply min-w-[210px] rounded-card border border-black/50 bg-[#262626] py-1 shadow-md;
+  }
+  .menu-item {
+    @apply flex w-full items-center gap-2 whitespace-nowrap px-2 py-1 text-left text-[13px] text-ink enabled:hover:bg-brand enabled:hover:text-white disabled:text-ink/35;
+  }
+
+  /* Choices */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-control border px-2 py-1 text-xs font-medium transition-colors;
+  }
+  .chip-idle {
+    @apply border-ink/[0.12] text-ink/75 hover:border-ink/40 hover:text-ink;
+  }
+
+  /* Text */
+  .field-label {
+    @apply flex items-baseline justify-between gap-2 text-xs text-ink/75;
+  }
+  .value {
+    @apply font-mono text-xs font-semibold tabular-nums;
+  }
+  .hint {
+    @apply text-xs leading-relaxed text-ink/60;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-input border border-ink/[0.12] bg-paper px-3 py-2 text-sm outline-none transition placeholder:text-ink/40 focus:border-brand;
+  }
+}
