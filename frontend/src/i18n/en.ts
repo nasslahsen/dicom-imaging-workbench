@@ -15,6 +15,9 @@ export const en = {
     scan: 'Downloading the scan',
     opening: 'Opening the scan',
     failed: 'The image engine could not start. Reload the page, or try another browser.',
+    blockedTitle: 'The app could not start',
+    blocked:
+      'It needs a service worker, which this browser is blocking or could not load. Private windows and browsers built into other apps often do this. Try again, or open the page in a normal window of Chrome, Edge, Firefox or Safari.',
     once: 'Everything runs in your browser. Your files stay on this computer.',
   },
   nav: { home: 'Home', workspace: 'Workspace', source: 'Source code' },

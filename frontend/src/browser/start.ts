@@ -6,6 +6,9 @@
 import type { ApiRequest, ApiResponse, EngineFiles, FromEngine, ToEngine } from './protocol'
 import { useEngine } from './status'
 
+/** Longest wait for the service worker, in milliseconds. Its file is only 2 kB. */
+const START_LIMIT = 15_000
+
 let engine: Worker | null = null
 let files: EngineFiles
 let recorded: Record<string, { file: string; type: string }>
@@ -107,5 +110,13 @@ export async function start(): Promise<void> {
   )
   files = engineFiles
   recorded = index
-  await control()
+  // Some browsers never answer instead of refusing: give up, so the page can say so.
+  let timer = 0
+  const late = new Promise<never>((_, reject) => {
+    timer = window.setTimeout(
+      () => reject(new Error('the service worker did not start')),
+      START_LIMIT
+    )
+  })
+  await Promise.race([control(), late]).finally(() => clearTimeout(timer))
 }

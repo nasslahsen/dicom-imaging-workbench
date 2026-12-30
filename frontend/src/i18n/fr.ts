@@ -16,6 +16,9 @@ export const fr: Messages = {
     scan: 'Téléchargement de l’examen',
     opening: 'Ouverture de l’examen',
     failed: 'Le moteur d’image n’a pas pu démarrer. Rechargez la page ou changez de navigateur.',
+    blockedTitle: 'L’application n’a pas pu démarrer',
+    blocked:
+      'Elle a besoin d’un service worker, que ce navigateur bloque ou n’a pas pu charger. C’est fréquent en navigation privée et dans les navigateurs intégrés à d’autres applications. Réessayez, ou ouvrez la page dans une fenêtre normale de Chrome, Edge, Firefox ou Safari.',
     once: 'Tout se passe dans votre navigateur. Vos fichiers restent sur cet ordinateur.',
   },
   nav: { home: 'Accueil', workspace: 'Atelier', source: 'Code source' },

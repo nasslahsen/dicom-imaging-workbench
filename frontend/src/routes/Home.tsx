@@ -261,7 +261,7 @@ export default function Home() {
           <Logo iconSize="h-6" textSize="text-base" />
           <span>
             {t.home.author} <span className="font-semibold text-ink">Oumayma Nasslahsen</span>,{' '}
-            {t.home.supervisor} <span className="font-semibold text-ink">Abdelilah Jilbab</span>
+            {t.home.supervisor} <span className="font-semibold text-ink">Pr. Abdelilah Jilbab</span>
           </span>
         </div>
         <p className="sm:text-right">

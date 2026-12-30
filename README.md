@@ -24,8 +24,6 @@ Stack filters on a CT, MRI or X-ray, measure it, and turn it around in 3D.
 
 </div>
 
-<!-- WHY: two or three sentences from Oumayma go here. Why this project? -->
-
 <a href="https://dicom-workbench.oumayma.workers.dev"><img src="docs/images/demo.webp" width="100%" alt="The app in use: edges drawn over a brain MRI with a before and after slider, white matter selected with one click, three linked views, a brain turning in 3D, and a knee X-ray being measured"></a>
 
 Hospital scans come as DICOM files, which normal photo software cannot open. DICOM Workbench opens
@@ -40,8 +38,8 @@ image.
 <img src="docs/images/bodies.webp" width="100%" alt="Four scans turning in 3D: a brain, a whole skeleton, a heart with its vessels, and legs with their arteries">
 
 A CT or an MRI is a stack of slices. The 3D view sends rays through the whole stack, so you see bone,
-vessels, muscle, lungs or the brain itself. You can turn it and cut into it,
-and there are three linked views to follow one point.
+vessels, muscle, lungs or the brain itself. You can turn it and cut into it, and three linked views follow
+the same point.
 
 ## 32 algorithms used as layers
 
@@ -54,7 +52,7 @@ This is one brain MRI in eight strips, one for each family of algorithms. From l
 | Noise | Gaussian, salt and pepper, Poisson, speckle, uniform |
 | Filtering | Gaussian, median, bilateral, Perona-Malik |
 | Frequency | Low-pass, high-pass, band-pass, spectrum |
-| Contrast | Histogram equalisation, CLAHE, gamma, stretch |
+| Contrast | Histogram equalization, CLAHE, gamma, stretch |
 | Segmentation | Otsu, adaptive, percentile |
 | Edges | Sobel, Prewitt, Marr-Hildreth, Canny |
 | Morphology | Erosion, dilation, opening, closing, gradient |
@@ -108,13 +106,14 @@ real scans:
 | Algorithm | Checked against |
 |:--|:--|
 | Otsu threshold | scikit-image |
-| Histogram equalisation, CLAHE | scikit-image |
+| Histogram equalization, CLAHE | scikit-image |
 | Bilateral filter | scikit-image |
 | Canny edges | scikit-image, precision and recall above 0.9 |
 | Gaussian filter | SciPy |
 
-These tests only cover the calculations. The app has not been tested for clinical use. The website uses lighter copies of most
-scans, so its values can differ slightly from the full version. See [all results](docs/algorithms.md#results).
+These tests only cover the calculations. The app has not been tested for clinical use. The website uses
+lighter copies of most scans, so its values can differ slightly from the full version. See
+[all results](docs/algorithms.md#results).
 
 ## Run it yourself
 
@@ -165,7 +164,7 @@ cd backend && .venv/Scripts/uvicorn app.main:app --port 8000
 ## Credits
 
 Made by **Oumayma Nasslahsen**, biomedical engineering student at the
-École Supérieure Mohammed VI d’Ingénieurs en Sciences de la Santé, Rabat. Supervised by **Abdelilah Jilbab**.
+École Supérieure Mohammed VI d’Ingénieurs en Sciences de la Santé, Rabat. Supervised by **Pr. Abdelilah Jilbab**.
 
 The scans come from Lüsebrink et al., The Cancer Imaging Archive, the NCI Imaging Data Commons and the
 NLM Visible Human Project. They stay under CC0, CC BY 3.0 or CC BY 4.0, and so do the pictures made
